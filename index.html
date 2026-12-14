@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff9f9">
+<title>포켓노트 | 나만의 용돈 기입장</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg">
+</head><body>
+<header><div class="wrap head">
+<button class="brand" data-act="home"><img src="mark.svg" alt="" width="37" height="37">포켓노트</button>
+<nav aria-label="메인 메뉴"><button data-act="home">가계부</button><button data-act="stats">통계</button><button data-act="categories">카테고리</button></nav>
+<div class="tools"><button id="ledger" class="plain" data-act="ledger"></button><button class="tool" data-act="data" aria-label="데이터 관리" title="데이터 관리"></button></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><span>기록은 이 브라우저에 저장됩니다.</span> <button data-act="data">백업 및 데이터 관리</button></footer>
+<dialog id="box" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
