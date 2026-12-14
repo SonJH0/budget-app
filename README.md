@@ -131,6 +131,10 @@ python -m budget_app -data-dir demo-data summary -month 2026-10
 
 ### ⑤ budget · 월 예산 설정과 조회
 
+`python -m budget_app -data-dir demo-data budget set`을 실행하면 예산을 정할 월과 금액을 순서대로 묻습니다. 월에 `2026-12`, 금액에 `25000`을 입력합니다. `budget get`은 조회할 월만 묻습니다. 입력값이 잘못되면 해당 항목만 다시 묻습니다.
+
+명령에 월이나 금액을 미리 적으면 생략한 값만 질문합니다. 아래처럼 필요한 값을 모두 지정하면 바로 결과가 나옵니다.
+
 ```bash
 python -m budget_app -data-dir demo-data budget set --month 2026-12 --amount 25000
 python -m budget_app -data-dir demo-data budget get -month 2026-12
@@ -371,11 +375,11 @@ python -m budget_app -data-dir demo-data category remove food
 python -m unittest discover -s tests -v
 ```
 
-Windows의 Python 3.12.10에서 **24개 테스트를 통과**했습니다. 테스트는 임시 폴더에 별도 장부를 만들어 사용합니다.
+Windows의 Python 3.12.10에서 **27개 테스트를 통과**했습니다. 테스트는 임시 폴더에 별도 장부를 만들어 사용합니다.
 
 | 검사 파일 | 건수 | 확인하는 내용 |
 | --- | ---: | --- |
-| `test_cli.py` | 14 | 전체 도움말, 초기화, 대화형 재입력, 검색 조건, 수정·삭제, 월 요약, 예산, 카테고리, CSV 왕복 |
+| `test_cli.py` | 17 | 전체 도움말, 초기화, 대화형 재입력, 검색 조건, 수정·삭제, 월 요약, 예산 설정·조회·입력 취소, 카테고리, CSV 왕복 |
 | `test_safety.py` | 9 | 잘못된 CSV와 손상된 JSONL, 분할 정렬, 필요한 만큼 읽기, 파일 교체 실패, 중복 ID, 동시 접근 차단 |
 | `test_process.py` | 1 | 프로그램을 별도로 실행해 저장 후 재조회 및 종료 코드 0·1·2 확인 |
 
