@@ -9,7 +9,8 @@ from pathlib import Path
 import sys
 from typing import Any, ParamSpec, TypeVar
 
-from .models import BudgetError, Filters, Summary, Transaction, check_date, check_type, positive
+from .models import (BudgetError, Filters, Summary, Transaction, check_date,
+                     check_month, check_type, positive)
 from .repository import Repository, data_lock
 from .service import BudgetService
 
@@ -80,9 +81,9 @@ def build_parser() -> Parser:
     actions = budget.add_subparsers(dest="action", required=True)
     for action, label in (("set", "예산 설정"), ("get", "예산 조회")):
         sub = actions.add_parser(action, help=label)
-        sub.option("month", "연월 YYYY-MM", required=True)
+        sub.option("month", "연월 YYYY-MM (생략 시 질문)")
         if action == "set":
-            sub.option("amount", "예산 (원)", required=True)
+            sub.option("amount", "예산 금액 (원, 생략 시 질문)")
 
     category = commands.add_parser("category", help="카테고리 관리")
     actions = category.add_subparsers(dest="action", required=True)
@@ -128,6 +129,17 @@ def interactive_add(service: BudgetService) -> None:
     tags = input("태그 (선택, 쉼표 구분) > ")
     tx = service.add(day, kind, category, amount, memo, tags)
     print(f"저장 성공 · id={tx.id}")
+
+
+def manage_budget(args: argparse.Namespace, service: BudgetService) -> None:
+    """옵션으로 전달한 값은 검사하고, 빠진 값만 대화형으로 받는다."""
+    month = check_month(args.month) if args.month is not None else ask("예산 월 (YYYY-MM)", check_month)
+    if args.action == "set":
+        amount = positive(args.amount) if args.amount is not None else ask("예산 금액 (원)", positive)
+        service.set_budget(month, amount)
+        print("예산 저장 성공")
+    saved = service.get_budget(month)
+    print(f"{month} 예산 {saved:,}원" if saved is not None else f"{month} 예산 미설정")
 
 
 def show_items(items: Iterable[Transaction]) -> None:
@@ -176,11 +188,7 @@ def dispatch(args: argparse.Namespace, service: BudgetService) -> None:
         top = positive(args.top, "순위")
         show_summary(args.month, service.summary(args.month), top)
     elif cmd == "budget":
-        if args.action == "set":
-            service.set_budget(args.month, positive(args.amount))
-            print("예산 저장 성공")
-        amount = service.get_budget(args.month)
-        print(f"{args.month} 예산 {amount:,}원" if amount else f"{args.month} 예산 미설정")
+        manage_budget(args, service)
     elif cmd == "category":
         if args.action == "list":
             print("등록 목록 · " + ", ".join(sorted(service.categories)))
