@@ -11,6 +11,8 @@ Python 3.10 이상 · 표준 라이브러리만 사용 · 원 단위 정수 · �
 <a id="start"></a>
 ## 1. 처음 실행하기
 
+https://sonjh0.github.io/budget-app/
+
 ### 프로젝트 열기
 
 GitHub에서 **Code → Download ZIP**을 선택하고 압축을 풉니다. VS Code의 **파일 → 폴더 열기**에서 `README.md`, `budget_app`, `examples`, `tests`가 한 화면에 보이는 폴더를 엽니다. **터미널 → 새 터미널**을 누르면 명령을 입력할 수 있습니다.
