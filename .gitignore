@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+data/
+demo-data/
+*.jsonl
+*.csv
+!examples/sample.csv
+.budget.lock
+.budget-*.tmp
+.budget-sort-*/
