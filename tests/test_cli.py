@@ -109,6 +109,27 @@ class CliTest(unittest.TestCase):
         self.assertNotIn("경고", equal)
         self.assertIn("잔액 -2,000원", self.cli("summary", "-month", "2026-11"))
 
+    def test_interactive_budget_and_retries(self) -> None:
+        saved = self.cli("budget", "set", stdin="2026-13\n2026-12\n0\n-1\n25000\n")
+        self.assertEqual(saved.count("입력 오류"), 3)
+        self.assertIn("예산 저장 성공", saved)
+        self.assertIn("2026-12 예산 25,000원", self.cli("budget", "get", stdin="2026-12\n"))
+        self.assertIn("예산 미설정", self.cli("budget", "get", stdin="2027-01\n"))
+
+    def test_budget_prompts_only_for_missing_fields(self) -> None:
+        first = self.cli("budget", "set", "-month", "2026-12", stdin="18000\n")
+        self.assertNotIn("예산 월", first)
+        self.assertIn("2026-12 예산 18,000원", first)
+        second = self.cli("budget", "set", "--amount", "25000", stdin="2026-11\n")
+        self.assertNotIn("예산 금액", second)
+        self.assertIn("2026-11 예산 25,000원", second)
+
+    def test_cancelled_budget_keeps_previous_value(self) -> None:
+        self.cli("budget", "set", "--month", "2026-12", "--amount", "25000")
+        before = (self.data / "budgets.jsonl").read_bytes()
+        self.cli("budget", "set", stdin="2026-12\n0\n", code=1)
+        self.assertEqual((self.data / "budgets.jsonl").read_bytes(), before)
+
     def test_empty_month(self) -> None:
         self.assertIn("데이터 없음", self.cli("summary", "--month", "2026-01"))
         self.cli("budget", "set", "-month", "2026-01", "-amount", "5000")
