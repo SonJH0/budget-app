@@ -1,0 +1,7 @@
+date,type,category,amount,memo,tags
+2026-12-01,income,allowance,100000,12월 용돈,정기
+2026-12-05,expense,food,8500,"점심, 김치찌개","학교,친구"
+2026-12-03,expense,transport,3000,버스 왕복,학교
+2026-12-10,expense,food,4500,카페 라테,"카페,친구"
+2026-12-12,expense,books,12000,파이썬 입문서,공부
+2026-11-30,expense,etc,2000,지난달 문구류,학교
